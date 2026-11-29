@@ -50,7 +50,8 @@
                 <option value="descending">Descending</option>
             </select>
         </div>
-
+        <!-- Search box: asks the back-end for matching lessons while typing -->
+        <p>Search: <input v-model="searchText" v-on:input="searchLessons"></p>
         <!-- v-for shows every lesson -->
         <p v-if="loading">Loading lessons...</p>
                 <p class="error" v-if="errorMessage">{{ errorMessage }}</p>
@@ -106,6 +107,9 @@
                 BASE_URL: "https://m00969005-after-school.onrender.com",
                 lessons: [],
                                 loading: true,
+                                                searchText: "",
+                searchIDs: null,
+                                        
                                                 errorMessage: "",
                 cart: [],                 // stores the _id of each lesson added
                 showLessons: true,
@@ -126,7 +130,12 @@
             sortedLessons() {
                 let attribute = this.sortAttribute;
                 let order = this.sortOrder === "ascending" ? 1 : -1;
-                return this.lessons.slice().sort(function (a, b) {
+                                let list = this.lessons;
+                // If the user searched, keep only the lessons the back-end found
+                if (this.searchIDs !== null) {
+                    list = list.filter(lesson => this.searchIDs.includes(lesson._id));
+                }
+                return list.slice().sort(function (a, b) {
                     if (a[attribute] > b[attribute]) return 1 * order;
                     if (a[attribute] < b[attribute]) return -1 * order;
                     return 0;
@@ -162,6 +171,16 @@
                 }
                 this.loading = false;
             }, 
+                       // GET: search lessons in the back-end (challenge task)
+            async searchLessons() {
+                if (this.searchText === "") {
+                    this.searchIDs = null;    // empty search = show all lessons
+                    return;
+                }
+                let response = await fetch(this.BASE_URL + "/search?q=" + this.searchText);
+                let results = await response.json();
+                this.searchIDs = results.map(lesson => lesson._id);
+            },
             addToCart(lesson) {
                 if (lesson.spaces > 0) {
                     this.cart.push(lesson._id);
