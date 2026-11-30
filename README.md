@@ -14,3 +14,4 @@ Vue.js front-end for the CST3144 coursework.
 - Add to cart and remove from cart
 - Checkout with name and phone check
 - Saves the order (POST) and updates spaces (PUT)
+- Search lessons using the back-end /search route (challenge)
