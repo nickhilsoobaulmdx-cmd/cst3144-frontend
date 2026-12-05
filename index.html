@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">  
     <title>After School Lessons</title>
-    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>   // Vue.js library for building the front-end
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">  
     <style>
         body { font-family: Arial, sans-serif; background: #f4f6f9; margin: 0; padding: 20px; }
         header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
@@ -22,13 +22,13 @@
     </style>
 </head>
 <body>
-<div id="app">
+<div id="app">  // Vue.js application will be mounted here
 
     <header>
-        <h1>{{ sitename }}</h1>
+        <h1>{{ sitename }}</h1>  // Displays the site name from the Vue data
         <!-- Cart button: only enabled when there is at least 1 lesson in the cart -->
-        <button v-on:click="toggleCart" v-bind:disabled="cart.length === 0 && showLessons">
-            <i class="fa fa-shopping-cart"></i>
+        <button v-on:click="toggleCart" v-bind:disabled="cart.length === 0 && showLessons">  
+            <i class="fa fa-shopping-cart"></i>  
             {{ showLessons ? "Cart (" + cart.length + ")" : "Back to lessons" }}
         </button>
     </header>
@@ -39,27 +39,27 @@
         <!-- Sort: choose the attribute and the order -->
         <div class="sort">
             Sort by:
-            <select v-model="sortAttribute">
-                <option value="subject">Subject</option>
+            <select v-model="sortAttribute">   a
+                <option value="subject">Subject</option>   // Options for sorting lessons by different attributes
                 <option value="location">Location</option>
                 <option value="price">Price</option>
                 <option value="spaces">Spaces</option>
             </select>
-            <select v-model="sortOrder">
+            <select v-model="sortOrder">   // Binds the selected sort order to the Vue data
                 <option value="ascending">Ascending</option>
                 <option value="descending">Descending</option>
             </select>
         </div>
         <!-- Search box: asks the back-end for matching lessons while typing -->
-        <p>Search: <input v-model="searchText" v-on:input="searchLessons"></p>
+        <p>Search: <input v-model="searchText" v-on:input="searchLessons"></p>  
         <!-- v-for shows every lesson -->
         <p v-if="loading">Loading lessons...</p>
                 <p class="error" v-if="errorMessage">{{ errorMessage }}</p>
         <div class="lessons">
-            <div class="lesson" v-for="lesson in sortedLessons" v-bind:key="lesson._id">
-                <img v-bind:src="BASE_URL + '/' + lesson.image" v-bind:alt="lesson.subject">
+            <div class="lesson" v-for="lesson in sortedLessons" v-bind:key="lesson._id"> // Loops through the sorted lessons and displays each lesson's details
+                <img v-bind:src="BASE_URL + '/' + lesson.image" v-bind:alt="lesson.subject"> // Binds the image source and alt text to the lesson's image and subject
                 <h3>{{ lesson.subject }}</h3>
-                <p>Location: {{ lesson.location }}</p>
+                <p>Location: {{ lesson.location }}</p> 
                 <p>Price: Rs{{ lesson.price }}</p>
                 <p>Spaces: {{ lesson.spaces }}</p>
                 <!-- Always visible, disabled when spaces = 0 -->
@@ -71,20 +71,20 @@
 
     <!-- ================= CART PAGE ================= -->
     <div v-else>
-        <h2>Shopping Cart</h2>
+        <h2>Shopping Cart</h2>  // Displays the shopping cart header
 
         <!-- Every lesson added to the cart, with a Remove button -->
-        <div class="cart-item" v-for="(id, index) in cart" v-bind:key="index">
+        <div class="cart-item" v-for="(id, index) in cart" v-bind:key="index">  // Loops through the cart items and displays each lesson's details with a remove button
             {{ getLesson(id).subject }} - {{ getLesson(id).location }} - Rs{{ getLesson(id).price }}
-            <button v-on:click="removeFromCart(index)">Remove</button>
+            <button v-on:click="removeFromCart(index)">Remove</button>  
         </div>
         <p v-if="cart.length === 0"> Your cart is empty.</p> 
-        <p v-if="cart.length > 0"><strong>Total: Rs{{ totalPrice }}</strong></p>
+        <p v-if="cart.length > 0"><strong>Total: Rs{{ totalPrice }}</strong></p>   
 
         <!-- Checkout (part of the cart page) -->
         <h2>Checkout</h2>
         <p>Name: <input v-model="order.name"></p>
-        <p class="error" v-if="order.name && !nameIsValid">Name must be letters only</p>
+        <p class="error" v-if="order.name && !nameIsValid">Name must be letters only</p>  
 
         <p>Phone: <input v-model="order.phone"></p>
         <p class="error" v-if="order.phone && !phoneIsValid">Phone must be numbers only</p>
@@ -98,9 +98,9 @@
 </div>
 
 <script>
-    const { createApp } = Vue
+    const { createApp } = Vue  
 
-    createApp({
+    createApp({   // Creates a new Vue application
         data() {
             return {
                 sitename: "After School Lessons",
@@ -122,7 +122,7 @@
 
         // When the page is created, get the lessons from the back-end
         created() {
-            this.fetchLessons();
+            this.fetchLessons();   // Calls the fetchLessons method to retrieve lessons from the back-end when the Vue instance is created
         },
 
         computed: {
@@ -133,16 +133,16 @@
                                 let list = this.lessons;
                 // If the user searched, keep only the lessons the back-end found
                 if (this.searchIDs !== null) {
-                    list = list.filter(lesson => this.searchIDs.includes(lesson._id));
+                    list = list.filter(lesson => this.searchIDs.includes(lesson._id));  // Filters the lessons to only include those whose IDs are in the searchIDs array if a search has been performed
                 }
                 return list.slice().sort(function (a, b) {
-                    if (a[attribute] > b[attribute]) return 1 * order;
+                    if (a[attribute] > b[attribute]) return 1 * order;  // Compares the two lessons based on the selected attribute and returns a value to determine their order in the sorted array
                     if (a[attribute] < b[attribute]) return -1 * order;
                     return 0;
                 });
             },
             // Regular expressions: letters only / numbers only
-            nameIsValid() {
+            nameIsValid() {   // Validates the name input to ensure it contains only letters and spaces using a regular expression
                 return /^[A-Za-z ]+$/.test(this.order.name);
             },
             phoneIsValid() {
@@ -156,75 +156,75 @@
                 return total;
             },
             canCheckout() {
-                return this.nameIsValid && this.phoneIsValid && this.cart.length > 0;
+                return this.nameIsValid && this.phoneIsValid && this.cart.length > 0; 
             }
         },
 
         methods: {
                        // GET: all lessons (shows an error if the server can't be reached)
-            async fetchLessons() {
+            async fetchLessons() {   
                 try {
-                    let response = await fetch(this.BASE_URL + "/lessons");
-                    this.lessons = await response.json();
+                    let response = await fetch(this.BASE_URL + "/lessons");  
+                    this.lessons = await response.json();  
                 } catch (error) {
                     this.errorMessage = "Could not load lessons. Please try again later.";
                 }
                 this.loading = false;
             }, 
-                       // GET: search lessons in the back-end (challenge task)
-            async searchLessons() {
-                if (this.searchText === "") {
+                       // GET: search lessons in the back-end 
+            async searchLessons() {  
+                if (this.searchText === "") { 
                     this.searchIDs = null;    // empty search = show all lessons
                     return;
                 }
-                let response = await fetch(this.BASE_URL + "/search?q=" + this.searchText);
-                let results = await response.json();
-                this.searchIDs = results.map(lesson => lesson._id);
+                let response = await fetch(this.BASE_URL + "/search?q=" + this.searchText);  
+                let results = await response.json();   
+                this.searchIDs = results.map(lesson => lesson._id);  
             },
             addToCart(lesson) {
-                if (lesson.spaces > 0) {
-                    this.cart.push(lesson._id);
-                    lesson.spaces--;
+                if (lesson.spaces > 0) {   
+                    this.cart.push(lesson._id);   // Adds the lesson's ID to the cart array
+                    lesson.spaces--; // Decreases the available spaces for the lesson by 1
                 }
             },
 
-            removeFromCart(index) {
-                let lesson = this.getLesson(this.cart[index]);
-                lesson.spaces++;              // space goes back to the lesson
-                this.cart.splice(index, 1);
+            removeFromCart(index) {   
+                let lesson = this.getLesson(this.cart[index]);  // Retrieves the lesson object corresponding to the ID at the specified index in the cart array
+                lesson.spaces++;              
+                this.cart.splice(index, 1);  
             },
 
             getLesson(id) {
-                return this.lessons.find(lesson => lesson._id === id);
+                return this.lessons.find(lesson => lesson._id === id);  
             },
 
             toggleCart() {
-                this.showLessons = !this.showLessons;
+                this.showLessons = !this.showLessons;  
             },
 
             async checkout() {
                 // POST: save the order
-                let newOrder = {
-                    name: this.order.name,
+                let newOrder = {   
+                    name: this.order.name,  
                     phone: this.order.phone,
                     lessonIDs: this.cart,
                     spaces: this.cart.length
                 };
-                await fetch(this.BASE_URL + "/orders", {
+                await fetch(this.BASE_URL + "/orders", {  // Sends a POST request to the back-end API endpoint to save the new order
                     method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify(newOrder)
+                    headers: { "Content-Type": "application/json" },   
+                    body: JSON.stringify(newOrder)   
                 });
 
                 // PUT: update the spaces of each lesson that was ordered
-                let orderedIDs = [...new Set(this.cart)];
-                for (let id of orderedIDs) {
-                    let lesson = this.getLesson(id);
-                    await fetch(this.BASE_URL + "/lessons/" + id, {
+                let orderedIDs = [...new Set(this.cart)];    
+                for (let id of orderedIDs) {       // Loops through each unique lesson ID in the orderedIDs array to update the available spaces for each lesson
+                    let lesson = this.getLesson(id);   
+                    await fetch(this.BASE_URL + "/lessons/" + id, {     
                         method: "PUT",
-                        headers: { "Content-Type": "application/json" },
-                        body: JSON.stringify({ spaces: lesson.spaces })
-                    });
+                        headers: { "Content-Type": "application/json" },    
+                        body: JSON.stringify({ spaces: lesson.spaces })   
+                    }); 
                 }
 
                 this.orderMessage = "Thank you " + this.order.name + ", your order has been submitted!";
@@ -232,7 +232,7 @@
                 this.order = { name: "", phone: "" };
             }
         }
-    }).mount("#app")
+    }).mount("#app")  
 </script>
 </body>
 </html>
