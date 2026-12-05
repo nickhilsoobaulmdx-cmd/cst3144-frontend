@@ -172,14 +172,18 @@
                 this.loading = false;
             }, 
                        // GET: search lessons in the back-end 
-            async searchLessons() {  
-                if (this.searchText === "") { 
-                    this.searchIDs = null;    
+                  async searchLessons() {
+                let text = this.searchText;         
+                if (text === "") {
+                    this.searchIDs = null;          
                     return;
                 }
-                let response = await fetch(this.BASE_URL + "/search?q=" + this.searchText);  
-                let results = await response.json();   
-                this.searchIDs = results.map(lesson => lesson._id);  
+                let response = await fetch(this.BASE_URL + "/search?q=" + text);
+                let results = await response.json();
+                
+                if (text === this.searchText) {
+                    this.searchIDs = results.map(lesson => lesson._id);
+                }
             },
             addToCart(lesson) {
                 if (lesson.spaces > 0) {   
